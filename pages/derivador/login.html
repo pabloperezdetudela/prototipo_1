@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Derivador - Oficinas de Partes Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Public Sans', 'Noto Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-slate-50 to-amber-50 dark:from-[#0d1117] dark:to-[#161b22]">
+    <div class="flex min-h-screen items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
+        <div class="w-full max-w-md">
+            <!-- Card -->
+            <div class="bg-white dark:bg-[#101622] rounded-2xl shadow-xl overflow-hidden">
+                <!-- Header -->
+                <div class="bg-gradient-to-r from-amber-500 to-amber-600 dark:from-amber-600 dark:to-amber-700 px-8 py-10 text-center">
+                    <div class="inline-flex items-center justify-center w-20 h-20 mb-4 bg-white/20 backdrop-blur-sm rounded-full">
+                        <span class="material-symbols-outlined text-5xl text-white">fork_right</span>
+                    </div>
+                    <h1 class="text-3xl font-bold text-white mb-2">Derivador Oficina de Partes</h1>
+                    <p class="text-amber-100">Ingrese con sus credenciales</p>
+                </div>
+
+                <!-- Form -->
+                <div class="px-8 py-8">
+                    <form id="formLogin" class="space-y-6">
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-[#0e141b] dark:text-white mb-2">
+                                Email Institucional <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500">mail</span>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    placeholder="usuario@municipalidadvalparaiso.cl"
+                                    required
+                                    class="w-full pl-11 pr-4 py-3 bg-[#f0f2f4] dark:bg-[#1a1f2e] border-0 rounded-xl text-[#0e141b] dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:focus:ring-amber-400 transition-all"
+                                />
+                            </div>
+                            <p id="email-error" class="mt-1 text-sm text-red-600 dark:text-red-400 hidden"></p>
+                        </div>
+
+                        <div>
+                            <label for="password" class="block text-sm font-semibold text-[#0e141b] dark:text-white mb-2">
+                                Contraseña <span class="text-red-500">*</span>
+                            </label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-500">lock</span>
+                                <input
+                                    type="password"
+                                    id="password"
+                                    required
+                                    class="w-full pl-11 pr-4 py-3 bg-[#f0f2f4] dark:bg-[#1a1f2e] border-0 rounded-xl text-[#0e141b] dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-amber-500 dark:focus:ring-amber-400 transition-all"
+                                />
+                            </div>
+                            <p id="password-error" class="mt-1 text-sm text-red-600 dark:text-red-400 hidden"></p>
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="w-full flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-600 dark:bg-amber-600 dark:hover:bg-amber-500 text-white font-semibold py-3.5 px-4 rounded-xl transition-colors duration-200 shadow-lg hover:shadow-xl"
+                        >
+                            <span class="material-symbols-outlined">login</span>
+                            <span>Ingresar</span>
+                        </button>
+                    </form>
+
+                    <div class="relative my-8">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-200 dark:border-gray-700"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-4 bg-white dark:bg-[#101622] text-gray-500 dark:text-gray-400"></span>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <a
+                            href="../../index.html"
+                            class="inline-flex items-center gap-2 text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 font-medium transition-colors"
+                        >
+                            <span class="material-symbols-outlined text-xl">arrow_back</span>
+                            <span>Volver al inicio</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="mt-6 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-xl p-6">
+                <div class="flex items-start gap-3">
+                    <span class="material-symbols-outlined text-amber-600 dark:text-amber-400 mt-0.5">info</span>
+                    <div class="flex-1">
+                        <h3 class="text-sm font-semibold text-amber-900 dark:text-amber-100 mb-2">Datos de prueba</h3>
+                        <p class="text-sm text-amber-700 dark:text-amber-300">
+                            <strong>Email:</strong> c.fuentes@municipalidadvalparaiso.cl<br>
+                            <strong>Contraseña:</strong> derivador123
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <script src="../../assets/js/storage.js"></script>
+    <script src="../../assets/js/validations.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        document.getElementById('formLogin').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const emailError = document.getElementById('email-error');
+            const passwordError = document.getElementById('password-error');
+
+            // Limpiar errores previos
+            emailError.classList.add('hidden');
+            passwordError.classList.add('hidden');
+            document.getElementById('email').classList.remove('ring-2', 'ring-red-500');
+            document.getElementById('password').classList.remove('ring-2', 'ring-red-500');
+
+            const resultado = Auth.loginFuncionario(email, password, 'derivador');
+
+            if (resultado.success) {
+                Utils.mostrarNotificacion('Bienvenido ' + Auth.getNombreCompleto(resultado.usuario), 'success');
+                setTimeout(() => {
+                    window.location.href = 'bandeja-entrada.html';
+                }, 1000);
+            } else {
+                emailError.textContent = resultado.message;
+                emailError.classList.remove('hidden');
+                document.getElementById('email').classList.add('ring-2', 'ring-red-500');
+            }
+        });
+    </script>
+</body>
+</html>

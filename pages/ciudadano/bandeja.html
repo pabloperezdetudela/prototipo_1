@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bandeja de Entrada - Oficinas de Partes Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Public Sans', 'Noto Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-[#f8f9fa] dark:bg-[#0d1117]">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-gray-800 bg-white dark:bg-[#101622] px-6 py-3 shadow-sm lg:px-10">
+        <div class="flex items-center gap-3">
+            <a href="dashboard.html" class="flex items-center gap-3 hover:opacity-80 transition-opacity">
+                <div class="flex items-center justify-center w-10 h-10 bg-blue-600 dark:bg-blue-700 rounded-lg">
+                    <span class="material-symbols-outlined text-white text-2xl">domain</span>
+                </div>
+                <h2 class="text-[#0e141b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Oficinas de Partes Digital</h2>
+            </a>
+        </div>
+        <div class="flex items-center gap-4">
+            <div id="userInfo" class="text-sm text-gray-700 dark:text-gray-300"></div>
+            <div id="logoutBtn"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 lg:px-10 max-w-7xl">
+        <!-- Back Button -->
+        <a href="dashboard.html" class="inline-flex items-center gap-2 text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 font-medium mb-6 transition-colors">
+            <span class="material-symbols-outlined text-xl">arrow_back</span>
+            <span>Volver al dashboard</span>
+        </a>
+
+        <!-- Header con botón Nueva Solicitud -->
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+            <h1 class="text-3xl font-bold text-[#0e141b] dark:text-white flex items-center gap-2">
+                <span class="material-symbols-outlined text-4xl">inbox</span>
+                Mis Solicitudes
+            </h1>
+            <a href="nueva-solicitud.html" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-xl transition-colors shadow-lg">
+                <span class="material-symbols-outlined">add_circle</span>
+                <span>Nueva Solicitud</span>
+            </a>
+        </div>
+
+        <!-- Filtros -->
+        <div class="bg-white dark:bg-[#101622] rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 p-6 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-semibold text-[#0e141b] dark:text-white mb-2">Filtrar por Estado</label>
+                    <select id="filtroEstado" class="w-full px-4 py-3 bg-[#f0f2f4] dark:bg-[#1a1f2e] border-0 rounded-xl text-[#0e141b] dark:text-white focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-all">
+                        <option value="">Todos los estados</option>
+                        <option value="Ingresada">Ingresada</option>
+                        <option value="Derivada">Derivada</option>
+                        <option value="Devuelta">Devuelta</option>
+                        <option value="En Proceso">En Proceso</option>
+                        <option value="Falta Información">Falta Información</option>
+                        <option value="Cerrada">Cerrada</option>
+                        <option value="No Procede">No Procede</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-[#0e141b] dark:text-white mb-2">Buscar</label>
+                    <input type="text" id="filtroBusqueda" placeholder="ID, título o descripción..." class="w-full px-4 py-3 bg-[#f0f2f4] dark:bg-[#1a1f2e] border-0 rounded-xl text-[#0e141b] dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 transition-all">
+                </div>
+                <div class="flex items-end">
+                    <button onclick="aplicarFiltros()" class="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 text-white font-semibold py-3 px-4 rounded-xl transition-colors">
+                        <span class="material-symbols-outlined">filter_alt</span>
+                        <span>Filtrar</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de Solicitudes -->
+        <div id="tablaSolicitudes"></div>
+    </div>
+
+    <!-- Modal de Detalle -->
+    <div id="modalDetalle" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white dark:bg-[#101622] rounded-2xl shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="sticky top-0 bg-white dark:bg-[#101622] border-b border-gray-200 dark:border-gray-700 px-6 py-4 flex items-center justify-between">
+                <h2 class="text-2xl font-bold text-[#0e141b] dark:text-white">Detalle de Solicitud</h2>
+                <button onclick="cerrarModal()" class="p-2 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-lg transition-colors">
+                    <span class="material-symbols-outlined text-gray-600 dark:text-gray-400">close</span>
+                </button>
+            </div>
+            <div class="p-6" id="contenidoDetalle"></div>
+            <div class="sticky bottom-0 bg-white dark:bg-[#101622] border-t border-gray-200 dark:border-gray-700 px-6 py-4">
+                <button onclick="cerrarModal()" class="px-6 py-3 border-2 border-gray-300 dark:border-gray-600 text-gray-700 dark:text-gray-300 font-semibold rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <script src="../../assets/js/storage.js"></script>
+    <script src="../../assets/js/validations.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        // Proteger página
+        if (!Auth.protegerPagina('ciudadano')) {}
+
+        // Renderizar información de usuario
+        const usuario = Auth.getUsuarioActual();
+        if (usuario) {
+            document.getElementById('userInfo').innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">account_circle</span>
+                    <span class="font-semibold">${Auth.getNombreCompleto(usuario)}</span>
+                </div>
+            `;
+        }
+
+        document.getElementById('logoutBtn').innerHTML = `
+            <button
+                onclick="Auth.logout()"
+                class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+            >
+                <span class="material-symbols-outlined text-xl">logout</span>
+                <span>Cerrar Sesión</span>
+            </button>
+        `;
+
+        let todasLasSolicitudes = [];
+
+        // Cargar solicitudes
+        function cargarSolicitudes() {
+            const usuario = Auth.getUsuarioActual();
+            todasLasSolicitudes = StorageManager.getSolicitudesByUsuario(usuario.id);
+            mostrarSolicitudes(todasLasSolicitudes);
+        }
+
+        // Mostrar solicitudes con diseño Tailwind
+        function mostrarSolicitudes(solicitudes) {
+            const container = document.getElementById('tablaSolicitudes');
+
+            if (solicitudes.length === 0) {
+                container.innerHTML = `
+                    <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-8 text-center">
+                        <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-5xl mb-3">inbox</span>
+                        <p class="text-blue-900 dark:text-blue-100 font-semibold mb-1">No hay solicitudes</p>
+                        <p class="text-blue-700 dark:text-blue-300 text-sm">Comience creando una nueva solicitud</p>
+                    </div>
+                `;
+                return;
+            }
+
+            let html = '<div class="bg-white dark:bg-[#101622] rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 overflow-hidden">';
+            html += '<div class="overflow-x-auto"><table class="w-full"><thead class="bg-gray-50 dark:bg-gray-800/50 border-b border-gray-200 dark:border-gray-700"><tr>';
+            html += '<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">ID</th>';
+            html += '<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Fecha</th>';
+            html += '<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Título</th>';
+            html += '<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Estado</th>';
+            html += '<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Días</th>';
+            html += '<th class="px-4 py-3 text-left text-sm font-semibold text-gray-700 dark:text-gray-300">Acción</th>';
+            html += '</tr></thead><tbody>';
+
+            solicitudes.forEach(sol => {
+                const diasHabiles = Utils.calcularDiasHabiles(sol.fechaIngreso);
+                html += '<tr class="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">';
+                html += `<td class="px-4 py-4 text-sm text-gray-900 dark:text-gray-100 font-mono font-medium">${sol.id}</td>`;
+                html += `<td class="px-4 py-4 text-sm text-gray-700 dark:text-gray-300">${Utils.formatearFecha(sol.fechaIngreso)}</td>`;
+                html += `<td class="px-4 py-4 text-sm text-gray-900 dark:text-gray-100 font-medium">${sol.titulo}</td>`;
+                html += `<td class="px-4 py-4">${getTailwindBadge(sol.estado)}</td>`;
+                html += `<td class="px-4 py-4 text-sm font-semibold ${getTailwindCounterClass(diasHabiles)}">${diasHabiles} días</td>`;
+                html += `<td class="px-4 py-4"><button onclick="verDetalleSolicitud('${sol.id}')" class="inline-flex items-center gap-1 text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium"><span class="material-symbols-outlined text-lg">visibility</span> Ver</button></td>`;
+                html += '</tr>';
+            });
+
+            html += '</tbody></table></div></div>';
+            container.innerHTML = html;
+        }
+
+        // Helper functions for Tailwind badges
+        function getTailwindBadge(estado) {
+            const badges = {
+                'Ingresada': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200">Ingresada</span>',
+                'Derivada': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-cyan-100 dark:bg-cyan-900/30 text-cyan-800 dark:text-cyan-200">Derivada</span>',
+                'Devuelta': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200">Devuelta</span>',
+                'En Proceso': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">En Proceso</span>',
+                'Falta Información': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200">Falta Información</span>',
+                'Cerrada': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200">Cerrada</span>',
+                'No Procede': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200">No Procede</span>'
+            };
+            return badges[estado] || estado;
+        }
+
+        function getTailwindCounterClass(dias) {
+            if (dias <= 3) return 'text-green-600 dark:text-green-400';
+            if (dias <= 7) return 'text-yellow-600 dark:text-yellow-400';
+            return 'text-red-600 dark:text-red-400';
+        }
+
+        // Aplicar filtros
+        function aplicarFiltros() {
+            const filtros = {
+                estado: document.getElementById('filtroEstado').value,
+                busqueda: document.getElementById('filtroBusqueda').value
+            };
+            const solicitudesFiltradas = Utils.filtrarSolicitudes(todasLasSolicitudes, filtros);
+            mostrarSolicitudes(solicitudesFiltradas);
+        }
+
+        // Ver detalle de solicitud
+        function verDetalleSolicitud(id) {
+            const solicitud = StorageManager.getSolicitudById(id);
+            if (!solicitud) return;
+
+            const diasHabiles = Utils.calcularDiasHabiles(solicitud.fechaIngreso);
+
+            let contenido = `
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-6">
+                    <div class="lg:col-span-2 space-y-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-[#0e141b] dark:text-white mb-2">${solicitud.titulo}</h3>
+                            <p class="text-gray-600 dark:text-gray-400 font-mono text-sm">ID: ${solicitud.id}</p>
+                        </div>
+
+                        <div>
+                            <h4 class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Descripción:</h4>
+                            <p class="text-gray-900 dark:text-gray-100">${solicitud.descripcion}</p>
+                        </div>
+
+                        ${solicitud.lugarEspecifico ? `
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Ubicación:</h4>
+                                <ul class="space-y-1 text-gray-900 dark:text-gray-100">
+                                    <li><strong>Localidad:</strong> ${solicitud.localidad}</li>
+                                    ${solicitud.direccion ? `<li><strong>Dirección:</strong> ${solicitud.direccion}</li>` : ''}
+                                    ${solicitud.tipoLugar ? `<li><strong>Tipo de Lugar:</strong> ${solicitud.tipoLugar}</li>` : ''}
+                                </ul>
+                            </div>
+                        ` : ''}
+
+                        ${solicitud.archivos && solicitud.archivos.length > 0 ? `
+                            <div>
+                                <h4 class="text-sm font-semibold text-gray-600 dark:text-gray-400 mb-2">Archivos Adjuntos:</h4>
+                                <div class="space-y-2">
+                                    ${solicitud.archivos.map(archivo => `
+                                        <div class="flex items-center gap-2 p-3 bg-gray-50 dark:bg-gray-800 rounded-lg">
+                                            <span class="material-symbols-outlined text-gray-600 dark:text-gray-400">description</span>
+                                            <span class="text-sm text-gray-900 dark:text-gray-100">${archivo}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <div>
+                        <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-4 space-y-4">
+                            <div>
+                                <h4 class="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">Estado Actual</h4>
+                                ${getTailwindBadge(solicitud.estado)}
+                            </div>
+                            <div class="border-t border-blue-200 dark:border-blue-700 pt-4">
+                                <h4 class="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-3">Información</h4>
+                                <div class="space-y-3 text-sm">
+                                    <div>
+                                        <p class="text-blue-700 dark:text-blue-300 font-medium">Fecha Ingreso</p>
+                                        <p class="text-blue-900 dark:text-blue-100">${Utils.formatearFechaHora(solicitud.fechaIngreso)}</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-blue-700 dark:text-blue-300 font-medium">Días transcurridos</p>
+                                        <p class="font-semibold ${getTailwindCounterClass(diasHabiles)}">${diasHabiles} días hábiles</p>
+                                    </div>
+                                    ${solicitud.unidadTecnica ? `
+                                        <div>
+                                            <p class="text-blue-700 dark:text-blue-300 font-medium">Unidad Técnica</p>
+                                            <p class="text-blue-900 dark:text-blue-100">${solicitud.unidadTecnica}</p>
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-200 dark:border-gray-700 pt-6">
+                    <h4 class="text-lg font-bold text-[#0e141b] dark:text-white mb-4">Historial de Estados</h4>
+                    <div id="historialDetalle"></div>
+                </div>
+            `;
+
+            document.getElementById('contenidoDetalle').innerHTML = contenido;
+            App.renderHistorial(solicitud, 'historialDetalle');
+            document.getElementById('modalDetalle').classList.remove('hidden');
+            document.getElementById('modalDetalle').classList.add('flex');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modalDetalle').classList.add('hidden');
+            document.getElementById('modalDetalle').classList.remove('flex');
+        }
+
+        // Cargar al iniciar
+        cargarSolicitudes();
+
+        // Verificar si hay un ID específico en la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const urlId = urlParams.get('id');
+        if (urlId) {
+            setTimeout(() => {
+                verDetalleSolicitud(urlId);
+            }, 500);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro Datos Personales Ciudadano</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#135bec",
+                        "background-light": "#f6f6f8",
+                        "background-dark": "#101622",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#111318] dark:text-white overflow-x-hidden">
+    <div class="relative flex min-h-screen w-full flex-col group/design-root">
+        <!-- TopNavBar -->
+        <header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-gray-800 bg-white dark:bg-[#101622] px-6 py-3 shadow-sm lg:px-10">
+            <div class="flex items-center gap-4">
+                <div class="flex size-10 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <span class="material-symbols-outlined text-[28px]">account_balance</span>
+                </div>
+                <div>
+                    <h2 class="text-lg font-bold leading-tight tracking-[-0.015em] text-[#111318] dark:text-white">Oficina de Partes Digital</h2>
+                    <p class="text-xs font-medium text-[#616f89] dark:text-gray-400">Ilustre Municipalidad de Valparaíso</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="flex-1 flex flex-col items-center py-10 px-4 sm:px-6 md:px-8">
+            <div class="w-full max-w-[960px] flex flex-col gap-6">
+                <!-- Page Heading -->
+                <div class="flex flex-col gap-2">
+                    <h1 class="text-3xl md:text-4xl font-black leading-tight tracking-[-0.033em] text-[#111318] dark:text-white">Registro de Datos Personales</h1>
+                    <p class="text-[#616f89] dark:text-gray-400 text-base font-normal leading-normal max-w-2xl">
+                        Para continuar con su solicitud, necesitamos validar su información de contacto. Esta información será utilizada exclusivamente para comunicaciones oficiales.
+                    </p>
+                </div>
+
+                <!-- Main Form Card -->
+                <div class="w-full rounded-xl bg-white dark:bg-[#1A202C] shadow-sm border border-[#e5e7eb] dark:border-gray-700 p-6 md:p-8">
+                    <form id="formRegistro" class="flex flex-col gap-8">
+                        <!-- RUT (readonly) -->
+                        <div class="flex flex-col gap-2">
+                            <label class="flex flex-col gap-2">
+                                <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">RUT</span>
+                                <div class="relative flex items-center">
+                                    <input id="rut" class="form-input flex w-full rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-gray-50 dark:bg-gray-900 h-12 pl-11 pr-4 text-base dark:text-white" type="text" readonly>
+                                    <span class="material-symbols-outlined absolute left-3 text-[#616f89] dark:text-gray-400">badge</span>
+                                </div>
+                            </label>
+                        </div>
+
+                        <!-- Section: Datos Básicos -->
+                        <div class="flex flex-col gap-5">
+                            <h3 class="text-lg font-bold text-[#111318] dark:text-white flex items-center gap-2 border-b border-gray-100 dark:border-gray-800 pb-2">
+                                <span class="material-symbols-outlined text-primary">person</span>
+                                Datos Básicos
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Nombres -->
+                                <label class="flex flex-col gap-2">
+                                    <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">Nombres <span class="text-red-500">*</span></span>
+                                    <input id="nombres" class="form-input flex w-full rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-gray-800 h-12 px-4 text-base placeholder:text-[#9ca3af] focus:border-primary focus:ring-1 focus:ring-primary dark:text-white transition-all" placeholder="Ej: Juan Carlos" type="text" required>
+                                    <div class="text-xs text-red-500 hidden error-message"></div>
+                                </label>
+                                <!-- Apellidos -->
+                                <label class="flex flex-col gap-2">
+                                    <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">Apellidos <span class="text-red-500">*</span></span>
+                                    <input id="apellidos" class="form-input flex w-full rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-gray-800 h-12 px-4 text-base placeholder:text-[#9ca3af] focus:border-primary focus:ring-1 focus:ring-primary dark:text-white transition-all" placeholder="Ej: González Pérez" type="text" required>
+                                    <div class="text-xs text-red-500 hidden error-message"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Section: Personal Info -->
+                        <div class="flex flex-col gap-5">
+                            <h3 class="text-lg font-bold text-[#111318] dark:text-white flex items-center gap-2 border-b border-gray-100 dark:border-gray-800 pb-2">
+                                <span class="material-symbols-outlined text-primary">person</span>
+                                Información Personal
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Nombre Social -->
+                                <label class="flex flex-col gap-2">
+                                    <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">Nombre Social (Opcional)</span>
+                                    <input id="nombreSocial" class="form-input flex w-full rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-gray-800 h-12 px-4 text-base placeholder:text-[#9ca3af] focus:border-primary focus:ring-1 focus:ring-primary dark:text-white transition-all" placeholder="Ej: Su nombre preferido" type="text">
+                                    <span class="text-xs text-[#616f89] dark:text-gray-500">Como le gustaría que nos dirijamos a usted.</span>
+                                </label>
+                                <!-- Fecha de Nacimiento -->
+                                <label class="flex flex-col gap-2">
+                                    <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">Fecha de Nacimiento <span class="text-red-500">*</span></span>
+                                    <div class="relative flex w-full items-center">
+                                        <input id="fechaNacimiento" class="form-input flex w-full rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-gray-800 h-12 px-4 pr-10 text-base placeholder:text-[#9ca3af] focus:border-primary focus:ring-1 focus:ring-primary dark:text-white dark:[color-scheme:dark] transition-all" required type="date">
+                                    </div>
+                                    <div class="text-xs text-red-500 hidden error-message"></div>
+                                </label>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <!-- Género -->
+                                <label class="flex flex-col gap-2">
+                                    <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">Género</span>
+                                    <div class="relative">
+                                        <select id="genero" class="form-select flex w-full appearance-none rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-gray-800 h-12 px-4 pr-10 text-base focus:border-primary focus:ring-1 focus:ring-primary dark:text-white transition-all cursor-pointer">
+                                            <option value="">Prefiero no decirlo</option>
+                                            <option value="Femenino">Femenino</option>
+                                            <option value="Masculino">Masculino</option>
+                                            <option value="Transfemenino">Transfemenino</option>
+                                            <option value="Transmasculino">Transmasculino</option>
+                                            <option value="Otro">Otro</option>
+                                        </select>
+                                    </div>
+                                </label>
+                                <!-- Dirección -->
+                                <label class="flex flex-col gap-2">
+                                    <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">Dirección Particular <span class="text-red-500">*</span></span>
+                                    <div class="relative flex items-center">
+                                        <input id="direccion" class="form-input flex w-full rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-gray-800 h-12 pl-11 pr-4 text-base placeholder:text-[#9ca3af] focus:border-primary focus:ring-1 focus:ring-primary dark:text-white transition-all" placeholder="Calle, número, depto, comuna" type="text" required>
+                                        <span class="material-symbols-outlined absolute left-3 text-[#616f89] dark:text-gray-400">home</span>
+                                    </div>
+                                    <div class="text-xs text-red-500 hidden error-message"></div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Section: Contact Info -->
+                        <div class="flex flex-col gap-5 pt-4">
+                            <h3 class="text-lg font-bold text-[#111318] dark:text-white flex items-center gap-2 border-b border-gray-100 dark:border-gray-800 pb-2">
+                                <span class="material-symbols-outlined text-primary">contact_mail</span>
+                                Datos de Contacto
+                            </h3>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                                <!-- Correos -->
+                                <div class="flex flex-col gap-3">
+                                    <label class="flex flex-col gap-2">
+                                        <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">Correo Electrónico <span class="text-red-500">*</span></span>
+                                        <div class="relative flex items-center">
+                                            <input id="email1" class="form-input flex w-full rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-gray-800 h-12 pl-11 pr-4 text-base placeholder:text-[#9ca3af] focus:border-primary focus:ring-1 focus:ring-primary dark:text-white transition-all" placeholder="nombre@ejemplo.com" required type="email">
+                                            <span class="material-symbols-outlined absolute left-3 text-[#616f89] dark:text-gray-400">mail</span>
+                                        </div>
+                                        <div class="text-xs text-red-500 hidden error-message"></div>
+                                    </label>
+                                    <div id="email2Container" class="hidden">
+                                        <label class="flex flex-col gap-2">
+                                            <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">Correo Electrónico Secundario</span>
+                                            <div class="relative flex items-center">
+                                                <input id="email2" class="form-input flex w-full rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-gray-800 h-12 pl-11 pr-4 text-base placeholder:text-[#9ca3af] focus:border-primary focus:ring-1 focus:ring-primary dark:text-white transition-all" placeholder="otro@ejemplo.com" type="email">
+                                                <span class="material-symbols-outlined absolute left-3 text-[#616f89] dark:text-gray-400">mail</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <button id="btnAgregarEmail" class="group flex w-fit items-center gap-2 text-sm font-medium text-primary hover:text-blue-700 transition-colors" type="button">
+                                        <div class="flex size-6 items-center justify-center rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                                            <span class="material-symbols-outlined text-[16px]">add</span>
+                                        </div>
+                                        Agregar otro correo
+                                    </button>
+                                </div>
+                                <!-- Teléfonos -->
+                                <div class="flex flex-col gap-3">
+                                    <label class="flex flex-col gap-2">
+                                        <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">Teléfono Móvil / Fijo <span class="text-red-500">*</span></span>
+                                        <div class="relative flex items-center">
+                                            <input id="telefono1" class="form-input flex w-full rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-gray-800 h-12 pl-11 pr-4 text-base placeholder:text-[#9ca3af] focus:border-primary focus:ring-1 focus:ring-primary dark:text-white transition-all" placeholder="+56 9 1234 5678" required type="tel">
+                                            <span class="material-symbols-outlined absolute left-3 text-[#616f89] dark:text-gray-400">call</span>
+                                        </div>
+                                        <div class="text-xs text-red-500 hidden error-message"></div>
+                                    </label>
+                                    <div id="telefono2Container" class="hidden">
+                                        <label class="flex flex-col gap-2">
+                                            <span class="text-sm font-semibold text-[#111318] dark:text-gray-200">Teléfono Secundario</span>
+                                            <div class="relative flex items-center">
+                                                <input id="telefono2" class="form-input flex w-full rounded-lg border border-[#dbdfe6] dark:border-gray-600 bg-white dark:bg-gray-800 h-12 pl-11 pr-4 text-base placeholder:text-[#9ca3af] focus:border-primary focus:ring-1 focus:ring-primary dark:text-white transition-all" placeholder="+56 9 1234 5678" type="tel">
+                                                <span class="material-symbols-outlined absolute left-3 text-[#616f89] dark:text-gray-400">call</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                    <button id="btnAgregarTelefono" class="group flex w-fit items-center gap-2 text-sm font-medium text-primary hover:text-blue-700 transition-colors" type="button">
+                                        <div class="flex size-6 items-center justify-center rounded-full bg-primary/10 group-hover:bg-primary/20 transition-colors">
+                                            <span class="material-symbols-outlined text-[16px]">add</span>
+                                        </div>
+                                        Agregar otro teléfono
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Actions -->
+                        <div class="mt-6 flex flex-col-reverse sm:flex-row items-center justify-end gap-4 border-t border-[#f0f2f4] dark:border-gray-700 pt-6">
+                            <a href="login.html" class="w-full sm:w-auto rounded-lg px-6 py-3 text-sm font-bold text-[#616f89] dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors text-center">
+                                Cancelar
+                            </a>
+                            <button class="w-full sm:w-auto flex items-center justify-center gap-2 rounded-lg bg-primary hover:bg-blue-700 text-white px-8 py-3 text-sm font-bold shadow-md transition-all" type="submit">
+                                <span class="material-symbols-outlined text-[20px]">check_circle</span>
+                                Registrar y Continuar
+                            </button>
+                        </div>
+
+                        <!-- Disclaimer -->
+                        <p class="text-center text-xs text-[#9ca3af] dark:text-gray-500 mt-2">
+                            Al hacer clic en "Registrar y Continuar", usted acepta el uso de sus datos para fines de gestión municipal conforme a la Ley de Protección de Datos.
+                        </p>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="../../assets/js/storage.js"></script>
+    <script src="../../assets/js/validations.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        // Obtener RUT de sessionStorage
+        const rut = sessionStorage.getItem('rut_registro');
+        if (!rut) {
+            window.location.href = 'login.html';
+        }
+
+        document.getElementById('rut').value = rut;
+
+        // Verificar si el usuario ya existe
+        const usuarioExistente = StorageManager.getUsuarioByRut(rut);
+        if (usuarioExistente) {
+            // Pre-llenar el formulario
+            document.getElementById('nombres').value = usuarioExistente.nombres || '';
+            document.getElementById('apellidos').value = usuarioExistente.apellidos || '';
+            document.getElementById('nombreSocial').value = usuarioExistente.nombreSocial || '';
+            document.getElementById('fechaNacimiento').value = usuarioExistente.fechaNacimiento || '';
+            document.getElementById('genero').value = usuarioExistente.genero || '';
+            document.getElementById('direccion').value = usuarioExistente.direccion || '';
+            document.getElementById('email1').value = usuarioExistente.email1 || '';
+            document.getElementById('email2').value = usuarioExistente.email2 || '';
+            document.getElementById('telefono1').value = usuarioExistente.telefono1 || '';
+            document.getElementById('telefono2').value = usuarioExistente.telefono2 || '';
+
+            if (usuarioExistente.email2) {
+                document.getElementById('email2Container').classList.remove('hidden');
+                document.getElementById('btnAgregarEmail').classList.add('hidden');
+            }
+            if (usuarioExistente.telefono2) {
+                document.getElementById('telefono2Container').classList.remove('hidden');
+                document.getElementById('btnAgregarTelefono').classList.add('hidden');
+            }
+        }
+
+        // Botones agregar campos
+        document.getElementById('btnAgregarEmail').addEventListener('click', function() {
+            document.getElementById('email2Container').classList.remove('hidden');
+            this.classList.add('hidden');
+        });
+
+        document.getElementById('btnAgregarTelefono').addEventListener('click', function() {
+            document.getElementById('telefono2Container').classList.remove('hidden');
+            this.classList.add('hidden');
+        });
+
+        // Validación de edad en tiempo real
+        document.getElementById('fechaNacimiento').addEventListener('change', function(e) {
+            const errorDiv = this.parentElement.parentElement.querySelector('.error-message');
+            if (!Validaciones.validarEdadMinima(e.target.value)) {
+                this.classList.add('border-red-500');
+                errorDiv.textContent = 'Debe ser mayor de 17 años';
+                errorDiv.classList.remove('hidden');
+            } else {
+                this.classList.remove('border-red-500');
+                errorDiv.classList.add('hidden');
+            }
+        });
+
+        // Validación de email en tiempo real
+        document.getElementById('email1').addEventListener('blur', function(e) {
+            const errorDiv = this.parentElement.parentElement.querySelector('.error-message');
+            if (e.target.value && !Validaciones.validarEmail(e.target.value)) {
+                this.classList.add('border-red-500');
+                errorDiv.textContent = 'Email inválido';
+                errorDiv.classList.remove('hidden');
+            } else {
+                this.classList.remove('border-red-500');
+                errorDiv.classList.add('hidden');
+            }
+        });
+
+        // Validación de teléfono en tiempo real
+        document.getElementById('telefono1').addEventListener('blur', function(e) {
+            const errorDiv = this.parentElement.parentElement.querySelector('.error-message');
+            if (e.target.value && !Validaciones.validarTelefono(e.target.value)) {
+                this.classList.add('border-red-500');
+                errorDiv.textContent = 'Teléfono inválido. Formato: +56912345678';
+                errorDiv.classList.remove('hidden');
+            } else {
+                this.classList.remove('border-red-500');
+                errorDiv.classList.add('hidden');
+                if (e.target.value) {
+                    e.target.value = Validaciones.formatearTelefono(e.target.value);
+                }
+            }
+        });
+
+        // Manejar envío del formulario
+        document.getElementById('formRegistro').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // Validar edad
+            const fechaNacimiento = document.getElementById('fechaNacimiento').value;
+            if (!Validaciones.validarEdadMinima(fechaNacimiento)) {
+                Utils.mostrarNotificacion('Debe ser mayor de 17 años', 'danger');
+                return;
+            }
+
+            // Validar email
+            const email1 = document.getElementById('email1').value;
+            if (!Validaciones.validarEmail(email1)) {
+                Utils.mostrarNotificacion('Email principal inválido', 'danger');
+                return;
+            }
+
+            // Validar teléfono
+            const telefono1 = document.getElementById('telefono1').value;
+            if (!Validaciones.validarTelefono(telefono1)) {
+                Utils.mostrarNotificacion('Teléfono principal inválido', 'danger');
+                return;
+            }
+
+            // Recopilar datos
+            const datos = {
+                rut: rut,
+                nombres: document.getElementById('nombres').value,
+                apellidos: document.getElementById('apellidos').value,
+                nombreSocial: document.getElementById('nombreSocial').value,
+                fechaNacimiento: fechaNacimiento,
+                genero: document.getElementById('genero').value,
+                direccion: document.getElementById('direccion').value,
+                email1: email1,
+                email2: document.getElementById('email2').value,
+                telefono1: Validaciones.formatearTelefono(telefono1),
+                telefono2: document.getElementById('telefono2').value ? Validaciones.formatearTelefono(document.getElementById('telefono2').value) : ''
+            };
+
+            // Registrar
+            const resultado = Auth.registrarCiudadano(datos);
+
+            if (resultado.success) {
+                // Mostrar notificación de éxito
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 z-50 bg-green-500 text-white px-6 py-4 rounded-lg shadow-lg flex items-center gap-3';
+                notification.innerHTML = `
+                    <span class="material-symbols-outlined">check_circle</span>
+                    <span>${resultado.message}</span>
+                `;
+                document.body.appendChild(notification);
+
+                sessionStorage.removeItem('rut_registro');
+
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 1500);
+            } else {
+                Utils.mostrarNotificacion(resultado.message, 'danger');
+            }
+        });
+    </script>
+</body>
+</html>

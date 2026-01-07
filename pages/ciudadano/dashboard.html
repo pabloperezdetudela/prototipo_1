@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Oficinas de Partes Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Public Sans', 'Noto Sans', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-[#f8f9fa] dark:bg-[#0d1117]">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#f0f2f4] dark:border-b-gray-800 bg-white dark:bg-[#101622] px-6 py-3 shadow-sm lg:px-10">
+        <div class="flex items-center gap-3">
+            <div class="flex items-center justify-center w-10 h-10 bg-blue-600 dark:bg-blue-700 rounded-lg">
+                <span class="material-symbols-outlined text-white text-2xl">domain</span>
+            </div>
+            <h2 class="text-[#0e141b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Oficinas de Partes Digital</h2>
+        </div>
+        <div class="flex items-center gap-4">
+            <div id="userInfo" class="text-sm text-gray-700 dark:text-gray-300"></div>
+            <div id="logoutBtn"></div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 lg:px-10 max-w-7xl">
+        <!-- Welcome Section -->
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-[#0e141b] dark:text-white mb-2">Bienvenido a su portal de solicitudes</h1>
+            <p class="text-gray-600 dark:text-gray-400">Gestione sus solicitudes municipales de forma rápida y sencilla</p>
+        </div>
+
+        <!-- Action Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+            <!-- Nueva Solicitud Card -->
+            <div class="bg-white dark:bg-[#101622] rounded-2xl shadow-lg overflow-hidden border border-gray-100 dark:border-gray-800 hover:shadow-xl transition-shadow">
+                <div class="bg-gradient-to-r from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 px-6 py-4">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-white text-3xl">note_add</span>
+                        <h3 class="text-xl font-bold text-white">Nueva Solicitud</h3>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">Ingrese una nueva solicitud a la municipalidad</p>
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <button
+                            onclick="nuevaSolicitud('natural')"
+                            class="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 dark:bg-blue-700 dark:hover:bg-blue-600 text-white font-semibold py-3 px-4 rounded-xl transition-colors"
+                        >
+                            <span class="material-symbols-outlined">person</span>
+                            <span>Persona Natural</span>
+                        </button>
+                        <button
+                            onclick="nuevaSolicitud('juridica')"
+                            class="flex-1 flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 dark:bg-green-700 dark:hover:bg-green-600 text-white font-semibold py-3 px-4 rounded-xl transition-colors"
+                        >
+                            <span class="material-symbols-outlined">business</span>
+                            <span>Persona Jurídica</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mis Solicitudes Card -->
+            <div class="bg-white dark:bg-[#101622] rounded-2xl shadow-lg overflow-hidden border border-gray-100 dark:border-gray-800 hover:shadow-xl transition-shadow">
+                <div class="bg-gradient-to-r from-cyan-600 to-cyan-700 dark:from-cyan-700 dark:to-cyan-800 px-6 py-4">
+                    <div class="flex items-center gap-3">
+                        <span class="material-symbols-outlined text-white text-3xl">inbox</span>
+                        <h3 class="text-xl font-bold text-white">Mis Solicitudes</h3>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <p class="text-gray-600 dark:text-gray-400 mb-6">Consulte el estado de sus solicitudes</p>
+                    <a
+                        href="bandeja.html"
+                        class="inline-flex items-center justify-center gap-2 w-full bg-cyan-600 hover:bg-cyan-700 dark:bg-cyan-700 dark:hover:bg-cyan-600 text-white font-semibold py-3 px-4 rounded-xl transition-colors"
+                    >
+                        <span class="material-symbols-outlined">list</span>
+                        <span>Ver Bandeja de Entrada</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Últimas Solicitudes Section -->
+        <div class="bg-white dark:bg-[#101622] rounded-2xl shadow-lg border border-gray-100 dark:border-gray-800 overflow-hidden">
+            <div class="px-6 py-4 border-b border-gray-200 dark:border-gray-700">
+                <h2 class="text-xl font-bold text-[#0e141b] dark:text-white flex items-center gap-2">
+                    <span class="material-symbols-outlined">history</span>
+                    Mis últimas solicitudes
+                </h2>
+            </div>
+            <div class="p-6">
+                <div id="ultimasSolicitudes"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+
+    <script src="../../assets/js/storage.js"></script>
+    <script src="../../assets/js/validations.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        // Proteger página
+        if (!Auth.protegerPagina('ciudadano')) {
+            // Se redirigirá automáticamente
+        }
+
+        // Renderizar información de usuario con diseño Tailwind
+        const usuario = Auth.getUsuarioActual();
+        if (usuario) {
+            document.getElementById('userInfo').innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-blue-600 dark:text-blue-400">account_circle</span>
+                    <span class="font-semibold">${Auth.getNombreCompleto(usuario)}</span>
+                </div>
+            `;
+        }
+
+        // Agregar botón de logout con diseño Tailwind
+        document.getElementById('logoutBtn').innerHTML = `
+            <button
+                onclick="Auth.logout()"
+                class="flex items-center gap-2 px-4 py-2 text-sm font-medium text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+            >
+                <span class="material-symbols-outlined text-xl">logout</span>
+                <span>Cerrar Sesión</span>
+            </button>
+        `;
+
+        // Cargar últimas solicitudes
+        function cargarUltimasSolicitudes() {
+            const usuario = Auth.getUsuarioActual();
+            const solicitudes = StorageManager.getSolicitudesByUsuario(usuario.id);
+
+            // Ordenar por fecha y tomar las últimas 5
+            const ultimasSolicitudes = Utils.ordenarPorFecha(solicitudes, 'fechaIngreso', true).slice(0, 5);
+
+            if (ultimasSolicitudes.length === 0) {
+                document.getElementById('ultimasSolicitudes').innerHTML = `
+                    <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-6">
+                        <div class="flex items-start gap-3">
+                            <span class="material-symbols-outlined text-blue-600 dark:text-blue-400 text-2xl">info</span>
+                            <div>
+                                <p class="text-blue-900 dark:text-blue-100 font-medium mb-1">No tiene solicitudes registradas</p>
+                                <p class="text-blue-700 dark:text-blue-300 text-sm">¡Comience ingresando una nueva solicitud!</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Crear tabla con diseño Tailwind
+                let html = '<div class="overflow-x-auto"><table class="w-full"><thead class="border-b border-gray-200 dark:border-gray-700"><tr class="text-left">';
+                html += '<th class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300">ID</th>';
+                html += '<th class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300">Fecha</th>';
+                html += '<th class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300">Título</th>';
+                html += '<th class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300">Estado</th>';
+                html += '<th class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300">Días</th>';
+                html += '<th class="px-4 py-3 text-sm font-semibold text-gray-700 dark:text-gray-300">Acción</th>';
+                html += '</tr></thead><tbody>';
+
+                ultimasSolicitudes.forEach(sol => {
+                    const diasHabiles = Utils.calcularDiasHabiles(sol.fechaIngreso);
+                    const estadoBadge = Utils.getBadgeEstado(sol.estado);
+                    const claseContador = Utils.getClaseContadorDias(diasHabiles);
+
+                    html += '<tr class="border-b border-gray-100 dark:border-gray-800 hover:bg-gray-50 dark:hover:bg-gray-800/50">';
+                    html += `<td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100 font-mono">${sol.id}</td>`;
+                    html += `<td class="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">${Utils.formatearFecha(sol.fechaIngreso)}</td>`;
+                    html += `<td class="px-4 py-3 text-sm text-gray-900 dark:text-gray-100 font-medium">${sol.titulo}</td>`;
+                    html += `<td class="px-4 py-3">${getTailwindBadge(sol.estado)}</td>`;
+                    html += `<td class="px-4 py-3 text-sm font-semibold ${getTailwindCounterClass(diasHabiles)}">${diasHabiles} días</td>`;
+                    html += `<td class="px-4 py-3"><button onclick="verDetalle('${sol.id}')" class="text-blue-600 dark:text-blue-400 hover:underline text-sm font-medium">Ver detalle</button></td>`;
+                    html += '</tr>';
+                });
+
+                html += '</tbody></table></div>';
+                document.getElementById('ultimasSolicitudes').innerHTML = html;
+            }
+        }
+
+        // Helper functions for Tailwind badges
+        function getTailwindBadge(estado) {
+            const badges = {
+                'Ingresada': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200">Ingresada</span>',
+                'Derivada': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-cyan-100 dark:bg-cyan-900/30 text-cyan-800 dark:text-cyan-200">Derivada</span>',
+                'Devuelta': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200">Devuelta</span>',
+                'En Proceso': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-800 dark:text-gray-200">En Proceso</span>',
+                'Falta Información': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-yellow-100 dark:bg-yellow-900/30 text-yellow-800 dark:text-yellow-200">Falta Información</span>',
+                'Cerrada': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-green-100 dark:bg-green-900/30 text-green-800 dark:text-green-200">Cerrada</span>',
+                'No Procede': '<span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-red-100 dark:bg-red-900/30 text-red-800 dark:text-red-200">No Procede</span>'
+            };
+            return badges[estado] || estado;
+        }
+
+        function getTailwindCounterClass(dias) {
+            if (dias <= 3) return 'text-green-600 dark:text-green-400';
+            if (dias <= 7) return 'text-yellow-600 dark:text-yellow-400';
+            return 'text-red-600 dark:text-red-400';
+        }
+
+        // Función para ver detalle (redirige a bandeja)
+        function verDetalle(id) {
+            window.location.href = `bandeja.html?id=${id}`;
+        }
+
+        // Función para nueva solicitud
+        function nuevaSolicitud(tipo) {
+            if (tipo === 'natural') {
+                window.location.href = 'nueva-solicitud.html';
+            } else {
+                window.location.href = '../persona-juridica/nueva-solicitud-pj.html';
+            }
+        }
+
+        // Cargar datos al iniciar
+        cargarUltimasSolicitudes();
+    </script>
+</body>
+</html>

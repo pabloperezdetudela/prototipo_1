@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nueva Solicitud Persona Jurídica - Oficinas de Partes Digital</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="../../assets/css/custom.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-primary">
+        <div class="container">
+            <a href="../ciudadano/dashboard.html" class="navbar-brand">
+                <i class="bi bi-building"></i> Oficinas de Partes Digital
+            </a>
+        </div>
+    </nav>
+
+    <div class="navbar-user no-print">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-center">
+                <div id="userInfo"></div>
+                <div id="logoutBtn"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container my-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+                <a href="../ciudadano/dashboard.html" class="btn-back mb-3">
+                    <i class="bi bi-arrow-left"></i> Volver al dashboard
+                </a>
+
+                <div class="card shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="card-title mb-4">
+                            <i class="bi bi-briefcase text-success"></i> Nueva Solicitud como Persona Jurídica
+                        </h3>
+
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle-fill"></i> Esta solicitud será ingresada en nombre de la organización
+                        </div>
+
+                        <form id="formSolicitudPJ" class="needs-validation" novalidate>
+                            <h5 class="mb-3">Datos de la Organización</h5>
+
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="tipoOrganizacion" class="form-label required-field">Tipo de Organización</label>
+                                    <select class="form-select" id="tipoOrganizacion" required>
+                                        <option value="">Seleccione...</option>
+                                        <option value="Organización Territorial">Organización Territorial</option>
+                                        <option value="Organización del Estado">Organización del Estado</option>
+                                        <option value="Empresa">Empresa</option>
+                                    </select>
+                                    <div class="invalid-feedback">Seleccione el tipo de organización</div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <label for="rutOrganizacion" class="form-label required-field">RUT Organización</label>
+                                    <input type="text" class="form-control" id="rutOrganizacion" placeholder="76.123.456-7" required>
+                                    <div class="invalid-feedback">Ingrese un RUT válido</div>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-8 mb-3">
+                                    <label for="nombreOrganizacion" class="form-label required-field">Nombre de la Organización</label>
+                                    <input type="text" class="form-control" id="nombreOrganizacion" required>
+                                    <div class="invalid-feedback">Este campo es requerido</div>
+                                </div>
+                                <div class="col-md-4 mb-3">
+                                    <label for="emailOrganizacion" class="form-label">Email Organización (opcional)</label>
+                                    <input type="email" class="form-control" id="emailOrganizacion">
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="cargoRepresentante" class="form-label required-field">Su Cargo en la Organización</label>
+                                <select class="form-select" id="cargoRepresentante" required>
+                                    <option value="">Seleccione...</option>
+                                    <option value="Presidente">Presidente</option>
+                                    <option value="Secretario">Secretario</option>
+                                    <option value="Tesorero">Tesorero</option>
+                                    <option value="Directivo">Directivo</option>
+                                </select>
+                                <div class="invalid-feedback">Seleccione su cargo</div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5 class="mb-3">Datos de la Solicitud</h5>
+
+                            <div class="mb-3">
+                                <label for="titulo" class="form-label required-field">Título / Asunto</label>
+                                <input type="text" class="form-control" id="titulo" required maxlength="200">
+                                <div class="invalid-feedback">Este campo es requerido</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="descripcion" class="form-label required-field">Descripción Detallada</label>
+                                <textarea class="form-control" id="descripcion" rows="5" required></textarea>
+                                <div class="invalid-feedback">Este campo es requerido</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="archivos" class="form-label">Archivos Adjuntos</label>
+                                <input type="file" class="form-control" id="archivos" multiple>
+                                <small class="form-text text-muted">Puede adjuntar estatutos, actas, documentos, etc.</small>
+                                <div id="listaArchivos" class="mt-2"></div>
+                            </div>
+
+                            <hr class="my-4">
+
+                            <h5 class="mb-3">Ubicación de la Solicitud</h5>
+
+                            <div class="mb-3">
+                                <label class="form-label required-field">¿La solicitud es en un lugar específico?</label>
+                                <div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="lugarEspecifico" id="lugarSi" value="si">
+                                        <label class="form-check-label" for="lugarSi">Sí</label>
+                                    </div>
+                                    <div class="form-check form-check-inline">
+                                        <input class="form-check-input" type="radio" name="lugarEspecifico" id="lugarNo" value="no" checked>
+                                        <label class="form-check-label" for="lugarNo">No</label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="camposLugar" style="display: none;">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="localidad" class="form-label">Localidad</label>
+                                        <select class="form-select" id="localidad"></select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="direccion" class="form-label">Dirección Específica</label>
+                                        <input type="text" class="form-control" id="direccion">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="tipoLugar" class="form-label">Tipo de Lugar</label>
+                                    <select class="form-select" id="tipoLugar">
+                                        <option value="">Seleccione...</option>
+                                        <option value="Público">Público</option>
+                                        <option value="Privado">Privado</option>
+                                        <option value="No sé">No sé</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 justify-content-end mt-4">
+                                <a href="../ciudadano/dashboard.html" class="btn btn-outline-secondary">
+                                    <i class="bi bi-x-circle"></i> Cancelar
+                                </a>
+                                <button type="submit" class="btn btn-success">
+                                    <i class="bi bi-send"></i> Enviar Solicitud
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div class="modal fade" id="modalConfirmacion" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="bi bi-check-circle-fill"></i> Solicitud Enviada Exitosamente
+                    </h5>
+                </div>
+                <div class="modal-body" id="contenidoConfirmacion"></div>
+                <div class="modal-footer">
+                    <a href="../ciudadano/dashboard.html" class="btn btn-secondary">Ir al Dashboard</a>
+                    <a href="../ciudadano/bandeja.html" class="btn btn-primary">Ver Bandeja de Entrada</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../assets/js/storage.js"></script>
+    <script src="../../assets/js/validations.js"></script>
+    <script src="../../assets/js/utils.js"></script>
+    <script src="../../assets/js/auth.js"></script>
+    <script src="../../assets/js/app.js"></script>
+    <script>
+        // Proteger página
+        if (!Auth.protegerPagina('ciudadano')) {
+            // Se redirigirá automáticamente
+        }
+
+        // Renderizar información de usuario
+        Auth.renderUserInfo('userInfo');
+        Auth.addLogoutButton('logoutBtn');
+
+        // Cargar localidades
+        App.renderSelectLocalidades('localidad');
+
+        // Configurar validación de RUT organización
+        Validaciones.setupValidacionRUT('rutOrganizacion');
+
+        // Array para archivos
+        let archivosSeleccionados = [];
+
+        // Mostrar/ocultar campos de lugar
+        document.querySelectorAll('input[name="lugarEspecifico"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                document.getElementById('camposLugar').style.display = this.value === 'si' ? 'block' : 'none';
+            });
+        });
+
+        // Manejar archivos
+        document.getElementById('archivos').addEventListener('change', function(e) {
+            archivosSeleccionados = Array.from(e.target.files).map(f => f.name);
+            if (archivosSeleccionados.length > 0) {
+                let html = '<ul class="file-list">';
+                archivosSeleccionados.forEach(nombre => {
+                    html += `<li class="file-list-item"><i class="bi bi-file-earmark"></i><span>${nombre}</span></li>`;
+                });
+                html += '</ul>';
+                document.getElementById('listaArchivos').innerHTML = html;
+            }
+        });
+
+        // Manejar envío
+        document.getElementById('formSolicitudPJ').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const form = this;
+            if (!form.checkValidity()) {
+                form.classList.add('was-validated');
+                return;
+            }
+
+            // Validar RUT organización
+            const rutOrg = document.getElementById('rutOrganizacion').value;
+            if (!Validaciones.validarRUT(rutOrg)) {
+                Validaciones.mostrarError('rutOrganizacion', 'RUT inválido');
+                return;
+            }
+
+            const usuario = Auth.getUsuarioActual();
+            const lugarEspecifico = document.querySelector('input[name="lugarEspecifico"]:checked').value === 'si';
+            const idSolicitud = Utils.generarIdSolicitud('Ciudadano Web');
+
+            const solicitud = {
+                id: idSolicitud,
+                tipo: 'Persona Jurídica',
+                usuarioId: usuario.id,
+                personaJuridica: {
+                    rut: Validaciones.formatearRUT(rutOrg),
+                    nombre: document.getElementById('nombreOrganizacion').value,
+                    tipo: document.getElementById('tipoOrganizacion').value,
+                    email: document.getElementById('emailOrganizacion').value,
+                    cargoRepresentante: document.getElementById('cargoRepresentante').value
+                },
+                titulo: document.getElementById('titulo').value,
+                descripcion: document.getElementById('descripcion').value,
+                lugarEspecifico: lugarEspecifico,
+                localidad: lugarEspecifico ? document.getElementById('localidad').value : '',
+                direccion: lugarEspecifico ? document.getElementById('direccion').value : '',
+                tipoLugar: lugarEspecifico ? document.getElementById('tipoLugar').value : '',
+                archivos: archivosSeleccionados,
+                estado: 'Ingresada',
+                unidadTecnica: '',
+                fechaIngreso: new Date().toISOString(),
+                origen: 'Ciudadano Web',
+                historial: [{
+                    fecha: new Date().toISOString(),
+                    estado: 'Ingresada',
+                    comentario: 'Solicitud ingresada por persona jurídica'
+                }]
+            };
+
+            StorageManager.saveSolicitud(solicitud);
+
+            // Enviar emails
+            Utils.enviarEmail(usuario.email1, 'Confirmación de Solicitud', `Su solicitud ${solicitud.id} ha sido registrada.`);
+            if (solicitud.personaJuridica.email) {
+                Utils.enviarEmail(solicitud.personaJuridica.email, 'Confirmación de Solicitud', `Solicitud ${solicitud.id} registrada.`);
+            }
+
+            mostrarConfirmacion(solicitud, usuario);
+        });
+
+        function mostrarConfirmacion(solicitud, usuario) {
+            const contenido = `
+                <div class="alert alert-success">
+                    <h5><i class="bi bi-check-circle"></i> Solicitud registrada con éxito</h5>
+                </div>
+                <table class="table table-bordered">
+                    <tr><th width="30%">ID:</th><td><strong>${solicitud.id}</strong></td></tr>
+                    <tr><th>Organización:</th><td>${solicitud.personaJuridica.nombre}</td></tr>
+                    <tr><th>RUT Organización:</th><td>${solicitud.personaJuridica.rut}</td></tr>
+                    <tr><th>Representante:</th><td>${usuario.nombres} ${usuario.apellidos}</td></tr>
+                    <tr><th>Cargo:</th><td>${solicitud.personaJuridica.cargoRepresentante}</td></tr>
+                    <tr><th>Título:</th><td>${solicitud.titulo}</td></tr>
+                    <tr><th>Fecha:</th><td>${Utils.formatearFechaHora(solicitud.fechaIngreso)}</td></tr>
+                </table>
+                <p><i class="bi bi-envelope"></i> Se han enviado correos de confirmación</p>
+            `;
+            document.getElementById('contenidoConfirmacion').innerHTML = contenido;
+            new bootstrap.Modal(document.getElementById('modalConfirmacion')).show();
+        }
+    </script>
+</body>
+</html>
